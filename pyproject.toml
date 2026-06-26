@@ -1,0 +1,20 @@
+[project]
+name = "transformer-pytorch"
+version = "0.1.0"
+description = "Transformer model for English-to-Chinese machine translation (PyTorch)"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=2.2.6",
+    "sacrebleu>=2.6.0",
+    "sentencepiece>=0.2.1",
+    "torch>=2.6.0",
+    "tqdm>=4.68.3",
+]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu124" }
+
+[[tool.uv.index]]
+name = "pytorch-cu124"
+url = "https://download.pytorch.org/whl/cu124"
+explicit = true
