@@ -136,7 +136,7 @@ def run():
     # 创建训练数据加载器，用于训练过程中批量加载数据
     # shuffle=True 表示在每个epoch开始时会打乱数据顺序，以增加模型的泛化能力
     # batch_size=config.batch_size 表示每个批次的样本数量，具体值由配置文件决定
-    # collate_fn=train_dataset.collate_fn 表示自定义的数据整理函数，用于处理每个批次的数据
+    # collate_fn=train_dataset.collate_fn 表示自定义的数据整理函数，用于处理每个批次的数据，因为每个批次是随机取得，所以必须要取得时候做packing
     train_dataloader = DataLoader(train_dataset, shuffle=True, batch_size=config.batch_size,
                                   collate_fn=train_dataset.collate_fn)
     dev_dataloader = DataLoader(dev_dataset, shuffle=False, batch_size=config.batch_size,
